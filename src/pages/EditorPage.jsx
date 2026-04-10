@@ -27,7 +27,7 @@ import PhotoSphereViewer from '../components/PhotoSphereViewer';
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 import '@photo-sphere-viewer/markers-plugin/index.css';
 
-const DEFAULT_PANO = 'https://photo-sphere-viewer-data.netlify.app/assets/sphere.jpg';
+const DEFAULT_PANO = '/assets/sphere.jpg';
 
 let markerCounter = 0;
 

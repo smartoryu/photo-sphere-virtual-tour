@@ -55,14 +55,14 @@ import PhotoSphereViewer from '../components/PhotoSphereViewer';
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 import '@photo-sphere-viewer/markers-plugin/index.css';
 
-const PANO = 'https://photo-sphere-viewer-data.netlify.app/assets/sphere.jpg';
+const PANO = '/assets/sphere.jpg';
 
 // Pre-defined markers demonstrating all common types
 const INITIAL_MARKERS = [
   // ── Image marker ──
   {
     id: 'marker-image',
-    image: 'https://photo-sphere-viewer-data.netlify.app/assets/pin-red.png',
+    image: '/assets/pin-red.png',
     position: { yaw: '0deg', pitch: '0deg' },
     size: { width: 32, height: 32 },
     anchor: 'bottom center',

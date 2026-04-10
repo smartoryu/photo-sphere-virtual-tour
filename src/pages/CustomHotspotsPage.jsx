@@ -32,7 +32,7 @@ import PhotoSphereViewer from '../components/PhotoSphereViewer';
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 import '@photo-sphere-viewer/markers-plugin/index.css';
 
-const PANO = 'https://photo-sphere-viewer-data.netlify.app/assets/sphere.jpg';
+const PANO = '/assets/sphere.jpg';
 
 // Custom hotspot definitions using html markers (simplest cross-framework approach)
 const CUSTOM_MARKERS = [
