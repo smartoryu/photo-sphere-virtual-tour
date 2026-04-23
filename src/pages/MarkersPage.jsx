@@ -55,14 +55,14 @@ import PhotoSphereViewer from '../components/PhotoSphereViewer';
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 import '@photo-sphere-viewer/markers-plugin/index.css';
 
-const PANO = '/assets/sphere.jpg';
+const PANO = 'https://dgt-public-assets.s3.amazonaws.com/photosphere-poc/sphere.jpg';
 
 // Pre-defined markers demonstrating all common types
 const INITIAL_MARKERS = [
   // ── Image marker ──
   {
     id: 'marker-image',
-    image: '/assets/pin-red.png',
+    image: 'https://dgt-public-assets.s3.amazonaws.com/photosphere-poc/pin-red.png',
     position: { yaw: '0deg', pitch: '0deg' },
     size: { width: 32, height: 32 },
     anchor: 'bottom center',

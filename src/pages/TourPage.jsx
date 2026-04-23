@@ -98,9 +98,12 @@ export default function TourPage() {
     }
 
     if (markersPlugin) {
-      // select-marker: user clicked a marker
+      // select-marker: user clicked a marker — navigate if it has tourLink data
       markersPlugin.addEventListener('select-marker', ({ marker }) => {
         addEvent(`select-marker → ${marker.id}`);
+        if (marker.data?.tourLink && vtPlugin) {
+          vtPlugin.setCurrentNode(marker.data.tourLink.nodeId);
+        }
       });
     }
 
