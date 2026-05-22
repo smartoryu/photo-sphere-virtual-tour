@@ -22,12 +22,12 @@
  *   - clearMarkers()       — remove everything
  */
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useMemo } from 'react';
 import PhotoSphereViewer from '../components/PhotoSphereViewer';
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 import '@photo-sphere-viewer/markers-plugin/index.css';
 
-const DEFAULT_PANO = 'https://dgt-public-assets.s3.amazonaws.com/photosphere-poc/sphere.jpg';
+const DEFAULT_PANO = '/assets/sphere.jpg';
 
 let markerCounter = 0;
 
@@ -44,12 +44,13 @@ export default function EditorPage() {
     setEvents((prev) => [`${new Date().toLocaleTimeString()} — ${msg}`, ...prev].slice(0, 30));
   }, []);
 
-  const plugins = [
+  // Memoized so the viewer never re-inits due to plugin array identity changes on re-renders
+  const plugins = useMemo(() => [
     [MarkersPlugin, {
       markers: [],
       defaultHoverScale: true,
     }],
-  ];
+  ], []);
 
   const handleReady = useCallback((instance) => {
     viewerInstanceRef.current = instance;
@@ -100,20 +101,23 @@ export default function EditorPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Revoke old object URL if it was one
-    if (panoramaUrl.startsWith('blob:')) URL.revokeObjectURL(panoramaUrl);
-
     const url = URL.createObjectURL(file);
-    setPanoramaUrl(url);
 
     // Clear markers when changing panorama
     markersPluginRef.current?.clearMarkers();
     setMarkers([]);
     markerCounter = 0;
-    addEvent(`Loaded panorama: ${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`);
+    addEvent(`Loading panorama: ${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)…`);
 
-    // Load new panorama into existing viewer
-    viewerInstanceRef.current?.setPanorama(url).catch(() => {
+    // Drive the panorama change imperatively only — calling setPanoramaUrl() here would
+    // cause a re-render that changes the src prop, triggering a full viewer re-init that
+    // races with this setPanorama() call and gets stuck on loading.
+    viewerInstanceRef.current?.setPanorama(url).then(() => {
+      if (panoramaUrl.startsWith('blob:')) URL.revokeObjectURL(panoramaUrl);
+      setPanoramaUrl(url); // update tracking state after viewer has loaded
+      addEvent(`Loaded: ${file.name}`);
+    }).catch(() => {
+      URL.revokeObjectURL(url);
       addEvent('Error loading panorama — ensure it is equirectangular');
     });
   };
@@ -212,7 +216,7 @@ export default function EditorPage() {
       <div className="page-with-sidebar">
         <div className="viewer-container">
           <PhotoSphereViewer
-            src={panoramaUrl}
+            src={DEFAULT_PANO}
             plugins={plugins}
             onReady={handleReady}
             onClick={handleClick}
@@ -284,7 +288,7 @@ export default function EditorPage() {
                       }}
                     />
                     <div className="coords">
-                      yaw: {m.yaw.toFixed(3)}  pitch: {m.pitch.toFixed(3)}
+                      yaw: {(m.yaw * 180 / Math.PI).toFixed(1)}deg  pitch: {(m.pitch * 180 / Math.PI).toFixed(1)}deg
                     </div>
                   </div>
                   <button
