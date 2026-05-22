@@ -24,15 +24,15 @@
  */
 
 // Using public sample equirectangular panoramas
-const PANO_BASE = 'https://dgt-public-assets.s3.amazonaws.com/photosphere-poc';
+const PANO_BASE = '/assets';
 
 const tourNodes = [
   {
     id: 'node-lobby',
-    panorama: `${PANO_BASE}/sphere.jpg`,
+    panorama: `${PANO_BASE}/key-biscayne-1.jpg`,
     name: 'Lobby',
     caption: '<strong>Lobby</strong> — Main entrance area',
-    thumbnail: `${PANO_BASE}/sphere.jpg`,
+    thumbnail: `${PANO_BASE}/key-biscayne-1-thumb.jpg`,
     links: [
       {
         nodeId: 'node-garden',
@@ -74,10 +74,10 @@ const tourNodes = [
   },
   {
     id: 'node-garden',
-    panorama: `${PANO_BASE}/key-biscayne-3.jpg`,
+    panorama: `${PANO_BASE}/key-biscayne-2.jpg`,
     name: 'Garden',
     caption: '<strong>Garden</strong> — Outdoor green space',
-    thumbnail: `${PANO_BASE}/key-biscayne-3-thumb.jpg`,
+    thumbnail: `${PANO_BASE}/key-biscayne-2-thumb.jpg`,
     links: [
       {
         nodeId: 'node-lobby',
@@ -119,10 +119,10 @@ const tourNodes = [
   },
   {
     id: 'node-rooftop',
-    panorama: `${PANO_BASE}/key-biscayne-1.jpg`,
+    panorama: `${PANO_BASE}/key-biscayne-3.jpg`,
     name: 'Rooftop',
     caption: '<strong>Rooftop</strong> — Panoramic city view',
-    thumbnail: `${PANO_BASE}/key-biscayne-1-thumb.jpg`,
+    thumbnail: `${PANO_BASE}/key-biscayne-3-thumb.jpg`,
     links: [
       {
         nodeId: 'node-lobby',
