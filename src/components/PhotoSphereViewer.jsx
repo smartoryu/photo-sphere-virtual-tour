@@ -82,7 +82,9 @@ const PhotoSphereViewer = forwardRef(function PhotoSphereViewer(
   return (
     <ReactPhotoSphereViewer
       ref={viewerRef}
-      src={src}
+      // Only forward src when provided — omitting it lets plugins like VirtualTourPlugin
+      // be the sole panorama controller, eliminating competing setPanorama() calls on init.
+      {...(src ? { src } : {})}
       plugins={plugins}
       height={height}
       width={width}

@@ -33,7 +33,7 @@
  *   Automatically reads node.name and node.thumbnail from VirtualTourPlugin nodes.
  */
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useMemo } from 'react';
 import PhotoSphereViewer from '../components/PhotoSphereViewer';
 import { VirtualTourPlugin } from '@photo-sphere-viewer/virtual-tour-plugin';
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
@@ -45,8 +45,15 @@ import '@photo-sphere-viewer/virtual-tour-plugin/index.css';
 import '@photo-sphere-viewer/markers-plugin/index.css';
 import '@photo-sphere-viewer/gallery-plugin/index.css';
 
+// Module-level constants — evaluated once, never recreated on re-render.
+// VirtualTourPlugin owns all panorama loading; we do NOT pass src to the viewer,
+// which eliminates the race between PSV's initial panorama load and
+// VirtualTourPlugin's own startNodeId setPanorama() call.
+const START_NODE_ID = 'node-lobby';
+const startNode = tourNodes.find((node) => node.id === START_NODE_ID) ?? tourNodes[0];
+
 export default function TourPage() {
-  const [currentNode, setCurrentNode] = useState(tourNodes[0].name);
+  const [currentNode, setCurrentNode] = useState(startNode.name);
   const [events, setEvents] = useState([]);
   const viewerRef = useRef(null);
 
@@ -55,7 +62,7 @@ export default function TourPage() {
   }, []);
 
   // Plugin configuration array — passed to <PhotoSphereViewer plugins={...}>
-  const plugins = [
+  const plugins = useMemo(() => [
     [MarkersPlugin, { /* markers are defined per-node in tourNodes */ }],
     [GalleryPlugin, {}],
     [VirtualTourPlugin, {
@@ -63,7 +70,7 @@ export default function TourPage() {
       positionMode: 'manual',
       renderMode: '3d',
       nodes: tourNodes,
-      startNodeId: 'node-lobby',
+      startNodeId: START_NODE_ID,
       preload: true,
       transitionOptions: {
         showLoader: true,
@@ -73,7 +80,7 @@ export default function TourPage() {
       },
       showLinkTooltip: true,
     }],
-  ];
+  ], []);
 
   const handleReady = useCallback((instance) => {
     // Get plugin instances for event wiring
@@ -121,8 +128,9 @@ export default function TourPage() {
         <div className="viewer-container">
           <PhotoSphereViewer
             ref={viewerRef}
-            src={tourNodes[0].panorama}
             plugins={plugins}
+            moveSpeed={1.75}
+            moveInertia={0.5}
             onReady={handleReady}
             navbar={['zoom', 'move', 'gallery', 'fullscreen']}
           />
